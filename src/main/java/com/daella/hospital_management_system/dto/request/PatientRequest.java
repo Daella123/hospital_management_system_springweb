@@ -2,6 +2,7 @@ package com.daella.hospital_management_system.dto.request;
 
 import com.daella.hospital_management_system.enums.BloodType;
 import com.daella.hospital_management_system.enums.Gender;
+import com.daella.hospital_management_system.validations.RwandaPhone;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -28,7 +29,7 @@ public class PatientRequest {
     @Email(message = "Email must be a valid format")
     private String email;
 
-    @Pattern(regexp = "^[+]?[0-9]{7,15}$", message = "Phone number must be 7–15 digits, optionally starting with +")
+    @RwandaPhone
     private String phone;
 
     @Past(message = "Date of birth must be in the past")
